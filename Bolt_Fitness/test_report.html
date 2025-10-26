@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker - Test Results</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #6B7280;
+            font-size: 14px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: #6B7280;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .stat-card .value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .stat-card.success .value {
+            color: #10B981;
+        }
+
+        .stat-card.danger .value {
+            color: #EF4444;
+        }
+
+        .stat-card.info .value {
+            color: #3B82F6;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #E5E7EB;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #10B981;
+            transition: width 0.3s ease;
+        }
+
+        .progress-fill.danger {
+            background: #EF4444;
+        }
+
+        .category-section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #F3F4F6;
+        }
+
+        .category-header h2 {
+            font-size: 20px;
+            color: #111827;
+        }
+
+        .category-badge {
+            background: #F3F4F6;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #6B7280;
+        }
+
+        .test-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .test-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #F9FAFB;
+            border-radius: 8px;
+            border-left: 4px solid transparent;
+        }
+
+        .test-item.pass {
+            border-left-color: #10B981;
+        }
+
+        .test-item.fail {
+            border-left-color: #EF4444;
+            background: #FEE2E2;
+        }
+
+        .test-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .test-icon.pass {
+            background: #10B981;
+        }
+
+        .test-icon.fail {
+            background: #EF4444;
+        }
+
+        .test-content {
+            flex: 1;
+        }
+
+        .test-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+
+        .test-message {
+            font-size: 12px;
+            color: #6B7280;
+        }
+
+        .test-message.error {
+            color: #DC2626;
+            font-weight: 500;
+        }
+
+        .timestamp {
+            font-size: 11px;
+            color: #9CA3AF;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: white;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏃 Health & Fitness Tracker</h1>
+            <p>Automated Test Results - October 26, 2025 at 04:01 PM</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card info">
+                <h3>Total Tests</h3>
+                <div class="value">35</div>
+            </div>
+
+            <div class="stat-card success">
+                <h3>Passed</h3>
+                <div class="value">33</div>
+            </div>
+
+            <div class="stat-card danger">
+                <h3>Failed</h3>
+                <div class="value">2</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Success Rate</h3>
+                <div class="value">94.3%</div>
+                <div class="progress-bar">
+                    <div class="progress-fill " style="width: 94.28571428571428%"></div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Duration</h3>
+                <div class="value" style="font-size: 24px;">9.71s</div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <div class="category-header">
+                <h2>User Management</h2>
+                <div class="category-badge">4/4 passed</div>
+            </div>
+            <div class="test-list">
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Create user with valid data</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Retrieve user by ID</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Update user information</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Create user with missing fields (negative test)</div>
+                        
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="category-section">
+            <div class="category-header">
+                <h2>Workout Tests</h2>
+                <div class="category-badge">4/4 passed</div>
+            </div>
+            <div class="test-list">
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Log workout with valid data</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Log multiple workouts</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Retrieve workouts ordered by date</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Calculate total calories burned</div>
+                        
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="category-section">
+            <div class="category-header">
+                <h2>General</h2>
+                <div class="category-badge">24/26 passed</div>
+            </div>
+            <div class="test-list">
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Log BMI with valid data</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Verify BMI calculation accuracy</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Log water intake</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Update water intake for same day</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Calculate water intake progress</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Log daily calories</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Update daily calorie values</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item fail">
+                    <div class="test-icon fail">✗</div>
+                    <div class="test-content">
+                        <div class="test-name">Log weekly calorie data</div>
+                        <div class="test-message error">{'code': '23505', 'details': None, 'hint': None, 'message': 'duplicate key value violates unique constraint "calories_user_id_date_key"'}</div>
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Calculate net calories</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Log sleep duration</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item fail">
+                    <div class="test-icon fail">✗</div>
+                    <div class="test-content">
+                        <div class="test-name">Log weekly sleep data</div>
+                        <div class="test-message error">{'code': '23505', 'details': None, 'hint': None, 'message': 'duplicate key value violates unique constraint "sleep_user_id_date_key"'}</div>
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Calculate average sleep</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Detect sleep deficiency</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Log sugar intake</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Update sugar intake</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Detect sugar limit exceeded</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Log sugar over limit (warning scenario)</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Verify foreign key constraints</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Verify unique constraints (duplicate date)</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Cascade delete verification</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Query response time < 2 seconds</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Complex multi-table query execution</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Handle zero values</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Handle large calorie values</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Handle decimal precision</div>
+                        
+                    </div>
+                </div>
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Date range queries</div>
+                        
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="category-section">
+            <div class="category-header">
+                <h2>BMI Tests</h2>
+                <div class="category-badge">1/1 passed</div>
+            </div>
+            <div class="test-list">
+
+                <div class="test-item pass">
+                    <div class="test-icon pass">✓</div>
+                    <div class="test-content">
+                        <div class="test-name">Log multiple BMI entries for trend</div>
+                        
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Generated on 2025-10-26 at 04:01:53 PM</p>
+        </div>
+    </div>
+</body>
+</html>
